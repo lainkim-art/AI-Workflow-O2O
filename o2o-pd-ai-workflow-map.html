@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>o2o 사장님센터 PD AI Workflow Map</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Segoe UI', sans-serif; background: #f5f5f3; color: #1a1a18; line-height: 1.6; }
+  .page { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+  /* Header */
+  .header { text-align: center; margin-bottom: 2.5rem; }
+  .header .eyebrow { font-size: 13px; color: #888780; margin-bottom: 6px; }
+  .header h1 { font-size: 28px; font-weight: 600; margin-bottom: 10px; }
+  .header .sub { font-size: 14px; color: #5f5e5a; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 2.5rem; }
+  .stat { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 10px; padding: 1.1rem; text-align: center; }
+  .stat .num { font-size: 30px; font-weight: 600; margin-bottom: 4px; }
+  .stat .label { font-size: 12px; color: #888780; }
+
+  /* Legend */
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin-bottom: 2.5rem; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5f5e5a; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Section */
+  .section { margin-bottom: 2.5rem; }
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 8px; }
+  .section-badge { display: flex; align-items: center; gap: 10px; }
+  .badge-num { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #fff; flex-shrink: 0; }
+  .section-title { font-size: 17px; font-weight: 600; }
+  .section-flow { font-size: 12px; color: #888780; }
+
+  /* Group bar */
+  .group-bar { border-radius: 6px 6px 0 0; padding: 8px 14px; font-size: 12px; font-weight: 600; color: #fff; }
+
+  /* Cards */
+  .cards { display: grid; gap: 12px; margin-bottom: 12px; }
+  .cards-2 { grid-template-columns: repeat(2, 1fr); }
+  .cards-1 { grid-template-columns: 1fr; }
+  .card { background: #fff; border: 0.5px solid #d3d1c7; border-top: none; border-radius: 0 0 10px 10px; padding: 1rem 1.1rem; }
+  .card-top { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .tier { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
+  .tier-p0 { background: #fcebeb; color: #a32d2d; }
+  .tier-p1 { background: #faeeda; color: #854f0b; }
+  .tier-p2 { background: #e6f1fb; color: #185fa5; }
+  .quick { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: #eaf3de; color: #3b6d11; }
+  .card-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .card-desc { font-size: 12px; color: #5f5e5a; line-height: 1.6; margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 4px; border: 0.5px solid; }
+  .tag-skill { background: #e6f1fb; color: #185fa5; border-color: #b5d4f4; }
+  .tag-doc { background: #f1efe8; color: #444441; border-color: #d3d1c7; }
+  .tag-mcp { background: #faeeda; color: #854f0b; border-color: #fac775; }
+
+  /* Divider */
+  .divider { text-align: center; margin: 8px 0 16px; color: #b4b2a9; font-size: 18px; }
+
+  /* Platform */
+  .platform { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; }
+  .platform-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 8px; }
+  .platform-sub { font-size: 12px; color: #888780; }
+  .platform-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .pcard { background: #f5f5f3; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: .9rem 1rem; }
+  .pcard .card-title { font-size: 13px; margin-bottom: 5px; }
+  .pcard .card-desc { font-size: 11px; }
+  .pcard .tag { font-size: 10px; }
+
+  @media (max-width: 600px) {
+    .cards-2 { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .header h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="eyebrow">AI Workflow — 1인 스쿼드 기반</div>
+    <h1>o2o 사장님센터 PD AI Workflow Map</h1>
+    <div class="sub">PO·PD·EN 경계 없이 혼자 루프를 완성하기 위한 AI 활용 맵</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num" style="color:#378add">5</div><div class="label">Claude Skill</div></div>
+    <div class="stat"><div class="num" style="color:#7f77dd">4</div><div class="label">문서/템플릿</div></div>
+    <div class="stat"><div class="num" style="color:#ba7517">2</div><div class="label">MCP 연동</div></div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="dot" style="background:#378add"></div>Claude Skill</div>
+    <div class="legend-item"><div class="dot" style="background:#888780"></div>문서/템플릿</div>
+    <div class="legend-item"><div class="dot" style="background:#ba7517"></div>MCP 연동</div>
+    <div class="legend-item"><div class="dot" style="background:#3b6d11"></div>Quick Win</div>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-badge">
+        <div class="badge-num" style="background:#378add">1</div>
+        <div class="section-title">Discovery & Hypothesis</div>
+      </div>
+      <div class="section-flow">문제 정의 → 가설 → 지표 설정</div>
+    </div>
+    <div class="group-bar" style="background:#378add">Problem framing</div>
+    <div class="cards cards-2">
+      <div class="card">
+        <div class="card-top"><span class="tier tier-p0">P0</span><span class="quick">Quick Win</span></div>
+        <div class="card-title">Hypothesis-builder</div>
+        <div class="card-desc">기능 컨텍스트 입력 → 가설 문장 + 목표 지표 초안 자동 생성. PO 없이 혼자 세우는 구조.</div>
+        <div class="tags"><span class="tag tag-skill">Skill · 가설 템플릿</span><span class="tag tag-doc">문서 · 지표 가이드</span></div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="tier tier-p1">P1</span></div>
+        <div class="card-title">Data-interpreter</div>
+        <div class="card-desc">Redash/Athena 데이터 붙여넣기 → "이 수치가 의미하는 것" 해석 + 다음 액션 제안.</div>
+        <div class="tags"><span class="tag tag-mcp">MCP · Redash</span><span class="tag tag-mcp">MCP · Athena</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-badge">
+        <div class="badge-num" style="background:#7f77dd">2</div>
+        <div class="section-title">Design & Prototype</div>
+      </div>
+      <div class="section-flow">화면 설계 → 프로토타입 → 검증</div>
+    </div>
+    <div class="group-bar" style="background:#7f77dd">Design system 기반 생성</div>
+    <div class="cards cards-2">
+      <div class="card">
+        <div class="card-top"><span class="tier tier-p0">P0</span></div>
+        <div class="card-title">DS-prototype</div>
+        <div class="card-desc">ODS 컴포넌트 레지스트리 기반으로 Lovable/Claude가 디자인 시스템을 준수한 코드 프로토타입 생성. Figma 없이 클릭 가능한 결과물.</div>
+        <div class="tags"><span class="tag tag-skill">Skill · Registry</span><span class="tag tag-doc">문서 · DESIGN.md</span></div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="tier tier-p1">P1</span></div>
+        <div class="card-title">UT-scenario-builder</div>
+        <div class="card-desc">화면 흐름 설명 → UT 시나리오 + 태스크 스크립트 자동 생성. 검증 준비 시간 단축.</div>
+        <div class="tags"><span class="tag tag-skill">Skill · 시나리오 생성</span><span class="tag tag-doc">문서 · 프로토타입 연결</span></div>
+      </div>
+    </div>
+    <div class="group-bar" style="background:#7f77dd;margin-top:12px">엣지케이스 & 상태 검토</div>
+    <div class="cards cards-2">
+      <div class="card">
+        <div class="card-top"><span class="tier tier-p1">P1</span></div>
+        <div class="card-title">State-verifier</div>
+        <div class="card-desc">화면 설명 입력 → Loading / Empty / Error 상태 누락 자동 탐지. 혼자 놓치기 쉬운 케이스 커버.</div>
+        <div class="tags"><span class="tag tag-skill">Skill · 상태 체크리스트</span></div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="tier tier-p1">P1</span></div>
+        <div class="card-title">Edge-case-simulator</div>
+        <div class="card-desc">빈 값, 최대 길이, 특수문자 등 엣지 케이스 데이터 자동 생성. 텍스트 오버플로 사전 검증.</div>
+        <div class="tags"><span class="tag tag-skill">Skill · 엣지케이스 생성</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-badge">
+        <div class="badge-num" style="background:#d85a30">3</div>
+        <div class="section-title">Handoff & Spec</div>
+      </div>
+      <div class="section-flow">스펙 정의 → 개발 전달 → QA</div>
+    </div>
+    <div class="group-bar" style="background:#d85a30">스펙 문서화</div>
+    <div class="cards cards-2">
+      <div class="card">
+        <div class="card-top"><span class="tier tier-p1">P1</span></div>
+        <div class="card-title">Spec-writer</div>
+        <div class="card-desc">화면 설계 내용 → 정책·비즈니스 규칙·엣지케이스 포함한 완전한 스펙 문서 초안. EN 전달용.</div>
+        <div class="tags"><span class="tag tag-skill">Skill · 체크리스트 템플릿</span><span class="tag tag-doc">문서 · 정책 스펙 가이드</span></div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="tier tier-p2">P2</span></div>
+        <div class="card-title">UX-writing</div>
+        <div class="card-desc">브랜드 가이드 기반 버튼 텍스트, 에러 메시지, 빈 상태 문구 자동 작성 + 맞춤법 검사.</div>
+        <div class="tags"><span class="tag tag-skill">Skill · UX 라이팅</span><span class="tag tag-doc">문서 · 용어 사전</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Platform -->
+  <div class="divider">↓</div>
+  <div class="platform">
+    <div class="platform-header">
+      <div class="section-badge">
+        <div class="badge-num" style="background:#444441">⬡</div>
+        <div class="section-title">Platform Layer</div>
+      </div>
+      <div class="platform-sub">전체 워크플로우를 지탱하는 공통 인프라</div>
+    </div>
+    <div class="platform-cards">
+      <div class="pcard">
+        <div class="card-top"><span class="tier tier-p0">P0</span></div>
+        <div class="card-title">ODS Registry</div>
+        <div class="card-desc">npm 배포 + Vercel 레지스트리. AI가 우리 컴포넌트만 쓰도록 강제하는 인프라.</div>
+        <div class="tags" style="margin-top:8px"><span class="tag tag-skill">Skill · Registry</span></div>
+      </div>
+      <div class="pcard">
+        <div class="card-top"><span class="tier tier-p1">P1</span><span class="quick">Quick Win</span></div>
+        <div class="card-title">Data-insight</div>
+        <div class="card-desc">자연어로 핵심 지표 즉시 조회. MCP 이미 완성.</div>
+        <div class="tags" style="margin-top:8px"><span class="tag tag-mcp">MCP · Athena</span><span class="tag tag-mcp">MCP · Redash</span></div>
+      </div>
+      <div class="pcard">
+        <div class="card-top"><span class="tier tier-p1">P1</span></div>
+        <div class="card-title">DESIGN.md</div>
+        <div class="card-desc">AI 프로토타이핑 컨텍스트 문서. 9-section 포맷으로 재구조화 필요.</div>
+        <div class="tags" style="margin-top:8px"><span class="tag tag-doc">문서 · awesome-design-md</span></div>
+      </div>
+      <div class="pcard">
+        <div class="card-top"><span class="tier tier-p2">P2</span></div>
+        <div class="card-title">Team-toolkit</div>
+        <div class="card-desc">스킬 레지스트리 + 온보딩 킷. o2o PD 공유 인프라.</div>
+        <div class="tags" style="margin-top:8px"><span class="tag tag-skill">Skill · 스킬 레지스트리</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
